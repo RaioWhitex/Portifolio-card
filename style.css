@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f0f0;
+}
+
+/* ── WRAPPER: define a perspectiva 3D ── */
+
+.card-wrapper {
+  perspective: 1000px;
+}
+
+/* ── CARD: o elemento que gira ── */
+
+.card {
+  width: 260px;
+  height: 360px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(.4,0,.2,1);
+  cursor: pointer;
+  border-radius: 20px;
+}
+
+/* Gira ao passar o mouse */
+.card-wrapper:hover .card {
+  transform: rotateY(180deg);
+}
+
+/* ── FACES COMUNS ── */
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+
+/* ── FRENTE ── */
+
+.card-front {
+  border: 4px solid #1abc9c;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+/* ── VERSO ── */
+
+.card-back {
+  background: #fff;
+  border: 4px solid #1abc9c;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 28px 20px;
+}
+
+/* ── AVATAR CIRCULAR ── */
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 4px solid #1abc9c;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  mix-blend-mode: multiply;
+}
+
+/* ── NOME ── */
+
+.name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-top: 4px;
+}
+
+/* ── BIO ── */
+
+.bio {
+  font-size: 13px;
+  font-weight: 400;
+  color: #777;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ── REDES SOCIAIS ── */
+
+.socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.socials a {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #1abc9c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background .2s, transform .2s;
+}
+
+.socials a i {
+  color: #fff;
+  font-size: 15px;
+}
+
+.socials a:hover {
+  background: #16a085;
+  transform: translateY(-2px);
+}
